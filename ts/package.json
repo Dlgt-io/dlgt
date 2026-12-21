@@ -2,7 +2,9 @@
   "private": true,
   "workspaces": [
     "sdk",
-    "cli"
+    "cli",
+    "rooms",
+    "rooms-cli"
   ],
   "scripts": {
     "build": "npm run build --workspaces",

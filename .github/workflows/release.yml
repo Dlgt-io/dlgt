@@ -1,8 +1,9 @@
 name: Release
 
-# A vX.Y.Z tag (gh release create vX.Y.Z) publishes @dlgt-io/sdk, @dlgt-io/cli
-# and dlgt-io at that version. npm and PyPI trust this workflow directly
-# (trusted publishing), so there are no tokens to leak or rotate.
+# A vX.Y.Z tag (gh release create vX.Y.Z) publishes six packages at that
+# version: @dlgt-io/sdk, @dlgt-io/cli, @dlgt-io/rooms and @dlgt-io/rooms-cli on
+# npm, dlgt-io and dlgt-rooms on PyPI. Both registries trust this workflow
+# directly (trusted publishing), so there are no tokens to leak or rotate.
 on:
   push:
     tags: ["v*"]
@@ -19,13 +20,20 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           fail() { echo "::error::$1 (tag is $version)"; exit 1; }
-          for pkg in ts/sdk ts/cli; do
+          for pkg in ts/sdk ts/cli ts/rooms ts/rooms-cli; do
             [ "$(node -p "require('./$pkg/package.json').version")" = "$version" ] || fail "$pkg/package.json version differs"
           done
           [ "$(node -p "require('./ts/cli/package.json').dependencies['@dlgt-io/sdk']")" = "$version" ] || fail "the CLI's @dlgt-io/sdk dependency differs"
-          grep -q "VERSION = \"$version\"" ts/sdk/src/index.ts || fail "VERSION in ts/sdk/src/index.ts differs"
-          grep -q "^version = \"$version\"$" python/pyproject.toml || fail "python/pyproject.toml version differs"
-          grep -q "__version__ = \"$version\"" python/src/dlgt_io/__init__.py || fail "__version__ in dlgt_io differs"
+          [ "$(node -p "require('./ts/rooms-cli/package.json').dependencies['@dlgt-io/rooms']")" = "$version" ] || fail "the Rooms CLI's @dlgt-io/rooms dependency differs"
+          for file in ts/sdk/src/index.ts ts/rooms/src/index.ts; do
+            grep -q "VERSION = \"$version\"" "$file" || fail "VERSION in $file differs"
+          done
+          for file in python/pyproject.toml python-rooms/pyproject.toml; do
+            grep -q "^version = \"$version\"$" "$file" || fail "$file version differs"
+          done
+          for file in python/src/dlgt_io/__init__.py python-rooms/src/dlgt_rooms/__init__.py; do
+            grep -q "__version__ = \"$version\"" "$file" || fail "__version__ in $file differs"
+          done
 
   npm:
     needs: versions
@@ -43,13 +51,13 @@ jobs:
       - run: npm install -g npm@latest
       - run: npm ci && npm test
         working-directory: ts
-      # SDK first, since the CLI depends on it. A version already on npm (the
-      # hand-published 0.1.0, or a re-run) is skipped, so re-running is safe.
-      - name: Publish the SDK, then the CLI
+      # Each library before the CLI that depends on it. A version already on npm
+      # is skipped, so re-running is safe.
+      - name: Publish each library, then its CLI
         working-directory: ts
         run: |
           version="${GITHUB_REF_NAME#v}"
-          for workspace in sdk cli; do
+          for workspace in sdk cli rooms rooms-cli; do
             name="$(node -p "require('./$workspace/package.json').name")"
             if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then
               echo "$name@$version is already on npm"
@@ -62,6 +70,11 @@ jobs:
     needs: versions
     runs-on: ubuntu-latest
     environment: pypi
+    strategy:
+      # One package's failure must not cancel the other's upload halfway.
+      fail-fast: false
+      matrix:
+        dir: [python, python-rooms]
     permissions:
       contents: read
       id-token: write
@@ -71,12 +84,13 @@ jobs:
         with:
           python-version: "3.13"
       - name: Test and build
-        working-directory: python
+        working-directory: ${{ matrix.dir }}
         run: |
           python -m unittest discover -s tests
           python -m pip install build
           python -m build
       - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
         with:
-          packages-dir: python/dist
+          packages-dir: ${{ matrix.dir }}/dist
+          # A file already on PyPI is skipped, so re-running is safe.
           skip-existing: true

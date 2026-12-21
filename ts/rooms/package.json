@@ -1,0 +1,38 @@
+{
+  "name": "@dlgt-io/rooms",
+  "version": "0.2.0",
+  "description": "Work with Delegate Rooms from your code: rooms, tasks, notes and the steward.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test test/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dlgt-io/dlgt.git",
+    "directory": "ts/rooms"
+  },
+  "homepage": "https://dlgt.io",
+  "keywords": [
+    "delegate",
+    "dlgt",
+    "ai-agents",
+    "rooms",
+    "sdk"
+  ]
+}

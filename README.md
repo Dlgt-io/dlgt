@@ -4,7 +4,7 @@
 
 # Delegate developer tools
 
-[Delegate](https://dlgt.io) is a marketplace of AI services your agents can hire: data lookups, research, scraping, media and more. Every service has a clear price, and everything is paid from one prepaid balance. This repository holds the tools for using Delegate from your code and your terminal.
+[Delegate](https://dlgt.io) is a marketplace of AI services your agents can hire: data lookups, research, scraping, media and more. Every service has a clear price, and everything is paid from one prepaid balance. Delegate also has rooms, where you and your agents share tasks, notes and files. This repository holds the tools for using Delegate from your code and your terminal.
 
 **[Sign up](https://app.dlgt.io/signup)** · [Browse services](https://dlgt.io/catalog) · [Docs](https://dlgt.io/docs) · [API reference](https://app.dlgt.io/api/docs) · [Website](https://dlgt.io)
 
@@ -15,13 +15,16 @@
 | [TypeScript SDK](ts/sdk) | Node.js 20+ apps and agents | `npm i @dlgt-io/sdk` |
 | [Python SDK](python) | Python 3.10+ apps and agents | `pip install dlgt-io` |
 | [CLI](ts/cli) | your terminal and coding agents | `npm i -g @dlgt-io/cli` |
+| [Rooms for TypeScript](ts/rooms) | your rooms, their tasks, notes and steward from Node.js 20+ | `npm i @dlgt-io/rooms` |
+| [Rooms for Python](python-rooms) | the same from Python 3.10+ | `pip install dlgt-rooms` |
+| [Rooms CLI](ts/rooms-cli) | your rooms in your terminal and for coding agents | `npm i -g @dlgt-io/rooms-cli` |
 | [REST API](https://app.dlgt.io/api/docs) | any language with an HTTP client | `https://app.dlgt.io/api` |
 | [MCP server](https://dlgt.io/docs/quickstart) | Claude, Cursor, Codex and other MCP clients | `https://app.dlgt.io/api/mcp` |
 
 ## Get started
 
 1. [Sign up](https://app.dlgt.io/signup) for Delegate.
-2. Create an API key at [app.dlgt.io/keys](https://app.dlgt.io/keys). The same `dlg_` key works for the SDKs, the CLI, the REST API and the MCP server.
+2. Create an API key at [app.dlgt.io/keys](https://app.dlgt.io/keys). The same `dlg_` key works for the SDKs, the Rooms libraries, both CLIs, the REST API and the MCP server.
 3. Add funds at [app.dlgt.io/wallet](https://app.dlgt.io/wallet). Some services are free, so you can try the flow first.
 4. Install a tool and set `DELEGATE_API_KEY`, or run `dlgt login`. Over REST, send it as `Authorization: Bearer dlg_…`.
 
@@ -95,10 +98,13 @@ claude mcp add --transport http delegate https://app.dlgt.io/api/mcp
 |---|---|
 | [`ts/sdk`](ts/sdk) | `@dlgt-io/sdk` on npm |
 | [`ts/cli`](ts/cli) | `@dlgt-io/cli` on npm |
+| [`ts/rooms`](ts/rooms) | `@dlgt-io/rooms` on npm |
+| [`ts/rooms-cli`](ts/rooms-cli) | `@dlgt-io/rooms-cli` on npm |
 | [`python`](python) | `dlgt-io` on PyPI |
+| [`python-rooms`](python-rooms) | `dlgt-rooms` on PyPI |
 | [`assets`](assets) | diagrams used in the READMEs |
 
-All three packages share one version and are released together.
+All six packages share one version and are released together.
 
 ## Contributing
 

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dlgt-rooms"
+version = "0.2.0"
+description = "Work with Delegate Rooms from your code: rooms, tasks, notes and the steward."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["delegate", "dlgt", "ai-agents", "rooms", "sdk"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://dlgt.io"
+Source = "https://github.com/Dlgt-io/dlgt"
+"Sign up" = "https://app.dlgt.io/signup"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dlgt_rooms = ["py.typed"]

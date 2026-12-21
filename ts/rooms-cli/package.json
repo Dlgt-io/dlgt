@@ -1,0 +1,35 @@
+{
+  "name": "@dlgt-io/rooms-cli",
+  "version": "0.2.0",
+  "description": "The dlgt-rooms command: work with Delegate Rooms from your terminal.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "dlgt-rooms": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "dependencies": {
+    "@dlgt-io/rooms": "0.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dlgt-io/dlgt.git",
+    "directory": "ts/rooms-cli"
+  },
+  "homepage": "https://dlgt.io",
+  "keywords": [
+    "delegate",
+    "dlgt",
+    "cli",
+    "ai-agents",
+    "rooms"
+  ]
+}
